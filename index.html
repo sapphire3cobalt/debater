@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clarify — See what you're really arguing about.</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Clarify</h1>
+          <p class="tagline">See what you're really arguing about.</p>
+        </div>
+        <div class="topbar-controls">
+          <label>
+            Mode
+            <select id="modeSelect">
+              <option value="understand">Understand</option>
+              <option value="decide">Decide</option>
+              <option value="resolve">Resolve</option>
+            </select>
+          </label>
+          <button id="exportBtn">Export Summary</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="pane pane-chat">
+          <div class="pane-head">
+            <h2>Conversation</h2>
+            <button id="seedDemo">Load Demo</button>
+          </div>
+
+          <label class="label" for="issueInput">Main issue</label>
+          <input id="issueInput" placeholder="Should our startup pivot to B2B?" />
+
+          <label class="label" for="brainDumpInput">Brain dump (natural language)</label>
+          <textarea
+            id="brainDumpInput"
+            rows="8"
+            placeholder="Paste a messy disagreement transcript here..."
+          ></textarea>
+
+          <div class="actions">
+            <button id="aiDraftBtn" class="primary">Generate AI draft map</button>
+            <button id="clearBtn">Clear</button>
+          </div>
+
+          <h3>Claim-level replies</h3>
+          <div class="inline-form">
+            <input id="replyNodeId" placeholder="Node ID" />
+            <input id="replyText" placeholder="I object because..." />
+            <button id="addReplyBtn">Add</button>
+          </div>
+
+          <ul id="chatLog" class="chat-log"></ul>
+        </section>
+
+        <section class="pane pane-map">
+          <div class="pane-head">
+            <h2>Argument Map</h2>
+            <span id="mapMeta"></span>
+          </div>
+          <div id="nodeGrid" class="node-grid"></div>
+        </section>
+
+        <aside class="pane pane-inspector">
+          <div class="pane-head">
+            <h2>AI + Inspector</h2>
+          </div>
+          <div id="inspector" class="inspector empty">
+            Select a node to inspect summaries, unresolved objections, and suggested next moves.
+          </div>
+          <h3>AI coaching</h3>
+          <ul id="coachList" class="coach-list"></ul>
+        </aside>
+      </main>
+    </div>
+
+    <template id="nodeCardTemplate">
+      <article class="node-card" tabindex="0">
+        <div class="node-top">
+          <span class="node-kind"></span>
+          <span class="node-status"></span>
+        </div>
+        <h4 class="node-title"></h4>
+        <p class="node-meta"></p>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
