@@ -2,94 +2,191 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clarify — See what you're really arguing about.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>FocusForge — Pomodoro, Deep Work, Tasks & Habits</title>
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="topbar">
+    <div class="app">
+      <header class="topbar card">
         <div>
-          <h1>Clarify</h1>
-          <p class="tagline">See what you're really arguing about.</p>
+          <h1>FocusForge</h1>
+          <p class="muted">Local-first deep work planner and execution console.</p>
         </div>
-        <div class="topbar-controls">
-          <label>
-            Mode
-            <select id="modeSelect">
-              <option value="understand">Understand</option>
-              <option value="decide">Decide</option>
-              <option value="resolve">Resolve</option>
-            </select>
-          </label>
-          <button id="exportBtn">Export Summary</button>
+        <div class="top-actions">
+          <button id="themeToggle" aria-label="Toggle color mode">🌙</button>
+          <button id="exportData">Export JSON</button>
+          <label class="import-label">Import <input id="importData" type="file" accept="application/json" /></label>
         </div>
       </header>
 
-      <main class="workspace">
-        <section class="pane pane-chat">
-          <div class="pane-head">
-            <h2>Conversation</h2>
-            <button id="seedDemo">Load Demo</button>
-          </div>
+      <nav class="tabs card" aria-label="Primary">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="tasks">Tasks</button>
+        <button class="tab" data-tab="habits">Habits</button>
+        <button class="tab" data-tab="calendar">Calendar</button>
+        <button class="tab" data-tab="history">History</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
 
-          <label class="label" for="issueInput">Main issue</label>
-          <input id="issueInput" placeholder="Should our startup pivot to B2B?" />
+      <main>
+        <section id="dashboard" class="tab-panel active grid-2">
+          <article class="card timer-card">
+            <div class="timer-head">
+              <h2>Focus Timer</h2>
+              <select id="timerMode">
+                <option value="pomodoro">Pomodoro</option>
+                <option value="deep">Deep Work</option>
+              </select>
+            </div>
+            <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div>
+            <div class="session-meta" id="sessionMeta">Ready</div>
+            <div class="row">
+              <select id="taskPicker"></select>
+              <select id="deepPreset">
+                <option value="60">60 min</option>
+                <option value="90">90 min</option>
+                <option value="120">120 min</option>
+                <option value="custom">Custom…</option>
+              </select>
+              <input id="customDeep" type="number" min="15" max="300" value="75" />
+            </div>
+            <div class="controls">
+              <button id="startBtn" class="primary">Start</button>
+              <button id="pauseBtn">Pause</button>
+              <button id="resumeBtn">Resume</button>
+              <button id="skipBtn">Skip</button>
+              <button id="restartBtn">Restart</button>
+              <button id="stopBtn" class="danger">Stop</button>
+            </div>
+          </article>
 
-          <label class="label" for="brainDumpInput">Brain dump (natural language)</label>
-          <textarea
-            id="brainDumpInput"
-            rows="8"
-            placeholder="Paste a messy disagreement transcript here..."
-          ></textarea>
-
-          <div class="actions">
-            <button id="aiDraftBtn" class="primary">Generate AI draft map</button>
-            <button id="clearBtn">Clear</button>
-          </div>
-
-          <h3>Claim-level replies</h3>
-          <div class="inline-form">
-            <input id="replyNodeId" placeholder="Node ID" />
-            <input id="replyText" placeholder="I object because..." />
-            <button id="addReplyBtn">Add</button>
-          </div>
-
-          <ul id="chatLog" class="chat-log"></ul>
+          <article class="card">
+            <h2>Today</h2>
+            <div class="stats" id="todayStats"></div>
+            <h3>Quick Add Task</h3>
+            <form id="quickTaskForm" class="stack">
+              <input required name="title" placeholder="Task title" />
+              <div class="row">
+                <input name="dueDate" type="date" />
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <input name="estimatePomodoros" type="number" min="1" max="24" placeholder="Pomodoros" />
+              </div>
+              <button class="primary" type="submit">Add Task</button>
+            </form>
+            <h3>Today Queue</h3>
+            <ul id="todayQueue" class="list"></ul>
+          </article>
         </section>
 
-        <section class="pane pane-map">
-          <div class="pane-head">
-            <h2>Argument Map</h2>
-            <span id="mapMeta"></span>
-          </div>
-          <div id="nodeGrid" class="node-grid"></div>
+        <section id="tasks" class="tab-panel">
+          <article class="card">
+            <h2>Tasks & Projects</h2>
+            <form id="taskForm" class="stack">
+              <input required name="title" placeholder="Title" />
+              <textarea name="notes" placeholder="Notes"></textarea>
+              <div class="row">
+                <input name="tag" placeholder="Category/Tag" />
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <input name="dueDate" type="date" />
+              </div>
+              <div class="row">
+                <input name="estimatePomodoros" type="number" min="0" placeholder="Est. pomodoros" />
+                <input name="estimateDeepMinutes" type="number" min="0" placeholder="Est. deep mins" />
+              </div>
+              <button class="primary" type="submit">Create Task</button>
+            </form>
+            <ul id="taskList" class="list"></ul>
+          </article>
         </section>
 
-        <aside class="pane pane-inspector">
-          <div class="pane-head">
-            <h2>AI + Inspector</h2>
-          </div>
-          <div id="inspector" class="inspector empty">
-            Select a node to inspect summaries, unresolved objections, and suggested next moves.
-          </div>
-          <h3>AI coaching</h3>
-          <ul id="coachList" class="coach-list"></ul>
-        </aside>
+        <section id="habits" class="tab-panel">
+          <article class="card">
+            <h2>Habits</h2>
+            <form id="habitForm" class="row">
+              <input required name="title" placeholder="Habit name" />
+              <select name="frequency">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+              <button class="primary" type="submit">Add Habit</button>
+            </form>
+            <ul id="habitList" class="list"></ul>
+          </article>
+        </section>
+
+        <section id="calendar" class="tab-panel">
+          <article class="card">
+            <div class="row between">
+              <h2>Calendar</h2>
+              <div class="row">
+                <button id="prevPeriod">◀</button>
+                <button id="nextPeriod">▶</button>
+                <select id="calendarView">
+                  <option value="day">Day</option>
+                  <option value="week" selected>Week</option>
+                  <option value="month">Month</option>
+                </select>
+              </div>
+            </div>
+            <div id="calendarLabel" class="muted"></div>
+            <div id="calendarGrid" class="calendar"></div>
+          </article>
+        </section>
+
+        <section id="history" class="tab-panel">
+          <article class="card">
+            <h2>Session History</h2>
+            <ul id="sessionList" class="list"></ul>
+          </article>
+        </section>
+
+        <section id="settings" class="tab-panel">
+          <article class="card">
+            <h2>Settings</h2>
+            <form id="settingsForm" class="stack">
+              <div class="row">
+                <label>Focus minutes <input type="number" name="focusMinutes" min="10" max="90" /></label>
+                <label>Short break <input type="number" name="shortBreakMinutes" min="3" max="30" /></label>
+                <label>Long break <input type="number" name="longBreakMinutes" min="10" max="60" /></label>
+                <label>Long break every <input type="number" name="sessionsBeforeLongBreak" min="2" max="8" /></label>
+              </div>
+              <div class="row">
+                <label><input type="checkbox" name="soundEnabled" /> Sound alerts</label>
+                <label><input type="checkbox" name="notificationsEnabled" /> Browser notifications</label>
+                <label>Alert tone
+                  <select name="tone">
+                    <option value="sine">Sine</option>
+                    <option value="triangle">Triangle</option>
+                    <option value="square">Square</option>
+                  </select>
+                </label>
+              </div>
+              <button class="primary" type="submit">Save Settings</button>
+            </form>
+          </article>
+        </section>
       </main>
     </div>
 
-    <template id="nodeCardTemplate">
-      <article class="node-card" tabindex="0">
-        <div class="node-top">
-          <span class="node-kind"></span>
-          <span class="node-status"></span>
-        </div>
-        <h4 class="node-title"></h4>
-        <p class="node-meta"></p>
+    <dialog id="eventDialog">
+      <article class="card">
+        <h3 id="eventTitle"></h3>
+        <p id="eventBody"></p>
+        <button id="closeDialog">Close</button>
       </article>
-    </template>
+    </dialog>
 
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>
