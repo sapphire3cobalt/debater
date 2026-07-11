@@ -1,0 +1,49 @@
+{
+  "firm_name": "Harborview Bookkeeping (DEMO — synthetic data)",
+  "period": "2026-06",
+  "as_of": "2026-07-18",
+  "due_day_of_following_month": 10,
+  "data_dir": "data",
+  "output_dir": "output",
+  "backup_dir": "backups",
+  "max_backups": 10,
+  "reminder_tiers": [
+    {"name": "gentle", "min_days_overdue": 0, "max_days_overdue": 5},
+    {"name": "firm", "min_days_overdue": 6, "max_days_overdue": 12},
+    {"name": "escalation", "min_days_overdue": 13, "max_days_overdue": 99999}
+  ],
+  "doc_types": {
+    "bank_statement": {
+      "label": "Bank statement",
+      "aliases": ["bank statement", "bank stmt", "stmt", "statement", "checking", "chequing"],
+      "allowed_extensions": [".pdf", ".csv"]
+    },
+    "credit_card_statement": {
+      "label": "Credit card statement",
+      "aliases": ["credit card statement", "credit card", "cc statement", "cc stmt",
+                  "visa statement", "mastercard statement", "amex statement",
+                  "visa", "mastercard", "amex"],
+      "allowed_extensions": [".pdf", ".csv"]
+    },
+    "payroll_report": {
+      "label": "Payroll report",
+      "aliases": ["payroll", "gusto", "adp", "wages"],
+      "allowed_extensions": [".pdf", ".csv", ".xlsx"]
+    },
+    "sales_report": {
+      "label": "Sales report",
+      "aliases": ["sales", "pos report", "shopify", "square"],
+      "allowed_extensions": [".pdf", ".csv", ".xlsx"]
+    },
+    "receipts": {
+      "label": "Receipts batch",
+      "aliases": ["receipts", "receipt", "expenses"],
+      "allowed_extensions": [".pdf", ".zip", ".jpg", ".png"]
+    },
+    "loan_statement": {
+      "label": "Loan statement",
+      "aliases": ["loan statement", "mortgage statement", "loan", "mortgage", "line of credit", "loc"],
+      "allowed_extensions": [".pdf"]
+    }
+  }
+}

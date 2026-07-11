@@ -1,0 +1,13 @@
+type,severity,client_id,filename,detail
+EMPTY_FILE,error,,trailhead outfitters bank statement.pdf,trailhead outfitters bank statement.pdf: file is empty (0 bytes) — likely a failed upload. The item is still treated as outstanding.
+LOG_FILE_NOT_FOUND,error,,vista point photography bank statement.pdf,vista point photography bank statement.pdf: listed in received_log.csv but the file is not in the received folder. Check whether it was moved or misnamed.
+MISSING_EMAIL,error,C020,,Riverbend Catering has outstanding items but no email address on file — no reminder was drafted. Add their email to clients.csv.
+UNKNOWN_DOC_TYPE,error,C027,willow sage utility bill.pdf,willow sage utility bill.pdf: matched to Willow & Sage Boutique but the document type is not recognized. Rename the file or add an alias in config.json.
+UNMATCHED_FILE,error,,harbor bank statement june.pdf,harbor bank statement june.pdf: could not be matched to a client (ambiguous — filename could belong to: Harbor Freight Logistics / Blue Harbor Cafe). File it manually and add a client_hint to received_log.csv.
+WRONG_FORMAT,error,C017,quarry stone masonry bank statement.docx,"quarry stone masonry bank statement.docx: Quarry Stone Masonry's Bank statement arrived as .docx; usable formats are .pdf, .csv. Ask for a re-send."
+BAD_CLIENT_ROW,warning,C030,,"Client C030 (Beacon Hill Books): unknown document type 'badgers' ignored. Valid types: bank_statement, credit_card_statement, loan_statement, payroll_report, receipts, sales_report."
+BAD_LOG_ROW,warning,,aspen ridge builders bank statement.pdf,received_log.csv line 41 (aspen ridge builders bank statement.pdf): unreadable date 'July 5th'; using the file's modified time instead.
+DUPLICATE_FILE,warning,C016,pinnacle legal bank stmt june v2.pdf,pinnacle legal bank stmt june v2.pdf: duplicate Bank statement for Pinnacle Legal Services (kept pinnacle legal bank statement june.pdf). Verify it is not a corrected version.
+INACTIVE_CLIENT_FILE,warning,C021,summit ski rentals bank statement.pdf,summit ski rentals bank statement.pdf: received for inactive client Summit Ski Rentals — confirm whether they are back.
+UNEXPECTED_DOC,warning,C003,cedar creek yoga payroll june.pdf,cedar creek yoga payroll june.pdf: Cedar Creek Yoga sent a Payroll report but that document is not on their required list. Confirm whether their requirements changed.
+UNLOGGED_FILE,warning,,umbrella insurance group bank statement.pdf,umbrella insurance group bank statement.pdf: found in the received folder but not in received_log.csv; assumed received 2026-07-11 from the file's modified time.

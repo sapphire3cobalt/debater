@@ -1,0 +1,15 @@
+To: earl@example.com
+Tier: escalation
+Subject: Harborview Bookkeeping (DEMO — synthetic data) — action needed: June 2026 books are on hold
+
+Hi Earl,
+
+Your June 2026 bookkeeping is now on hold because we're missing:
+
+  - Bank statement for June 2026
+  - Payroll report for June 2026
+
+Once these arrive we'll get your books finalized promptly. If something is blocking you, please call us — we'd rather help than keep emailing.
+
+Thank you,
+Harborview Bookkeeping (DEMO — synthetic data)

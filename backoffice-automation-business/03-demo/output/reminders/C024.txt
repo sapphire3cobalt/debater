@@ -1,0 +1,14 @@
+To: lena@example.com
+Tier: firm
+Subject: Harborview Bookkeeping (DEMO — synthetic data) — outstanding documents are holding up your June 2026 books
+
+Hi Lena,
+
+A quick nudge — we can't complete your June 2026 books until we receive:
+
+  - Bank statement for June 2026
+
+If any of these are hard to get, reply and we'll figure out an alternative. Sending them this week keeps your reports on schedule.
+
+Best regards,
+Harborview Bookkeeping (DEMO — synthetic data)
