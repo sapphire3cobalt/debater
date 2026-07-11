@@ -1,0 +1,50 @@
+MONTH-END CHASE SYSTEM — plain-text landing page
+(for directories, marketplace profiles, or email paste)
+
+YOUR TEAM SHOULDN'T SPEND HOURS EVERY MONTH CHASING CLIENTS FOR BANK STATEMENTS.
+
+I build a document-tracking and reminder system inside your firm's own Google
+Workspace or Microsoft 365. Every morning you know exactly which client
+documents are in, which are missing — and the follow-up emails are already
+drafted. Fixed price. Live in two weeks. No new software subscription.
+
+NOW: documents trickle in by email, portal, WhatsApp. The "who still owes
+what" list lives in someone's head. Reminders are written one at a time.
+Books close late.
+
+AFTER: files are logged once; a tracker reconciles received-vs-expected for
+every client; a dashboard shows the month at a glance; tiered reminders
+(gentle -> firmer -> escalation) are drafted automatically. Your team reviews
+and clicks send — nothing is ever sent for you. Anything ambiguous goes to an
+exception list with a plain-English action instead of being guessed.
+
+INSPECT IT BEFORE YOU PAY ANYTHING
+A complete working demo on a fictional 30-client firm — including duplicates,
+wrong formats, misnamed files, and empty uploads — with a written test report.
+Synthetic data only; not a claim about a real client. I'm honest about being a
+new practice: the demo, the docs, and the guarantee are the proof.
+
+PRICING
+- $2,500 fixed — full implementation (up to 300 clients): requirements matrix,
+  tracker + dashboard, reconciliation, tiered reminder drafts, exception
+  report, audit log, install, training (recorded), full documentation,
+  30 days of fixes.
+- $750 pilot — 25 clients, one week, credited toward the full build.
+- $250 chase audit — your process mapped and costed in writing; credited.
+
+GUARANTEE: written acceptance criteria. If the system doesn't meet them and I
+can't fix it within 14 days, you don't pay the balance. (I promise the system
+works as specified — not business results.)
+
+SECURITY, PLAINLY
+- Runs in YOUR account; no external server; revoke my access in two clicks.
+- Reminders are drafts until a human sends them.
+- Your client data never enters AI tools without your written authorization.
+- The system verifies documents arrived on time in the right format; your
+  professionals still review contents.
+
+START: a 15-minute call. You describe how documents arrive today; I show the
+demo live. If it doesn't fit, I'll say so.
+
+[Your Name] — Month-End Chase Systems for Bookkeeping Firms
+Philippines-based, serving US / CA / UK / AU / NZ — YOUR_EMAIL

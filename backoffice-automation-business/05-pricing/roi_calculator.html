@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document-Chase ROI Calculator</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#f5f6f8;color:#1b1f24;margin:0;padding:24px}
+  .wrap{max-width:860px;margin:auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:#57606a;font-size:14px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid #d9dde2;border-radius:10px;padding:20px;margin-bottom:16px}
+  label{display:block;font-size:13px;color:#57606a;margin-bottom:2px}
+  input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #c7ccd1;border-radius:6px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e6e9ec}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid #c7ccd1}
+  .pos{color:#1a7f37;font-weight:600}
+  .note{font-size:12px;color:#57606a;margin-top:10px;line-height:1.5}
+  @media (prefers-color-scheme: dark){
+    body{background:#14181c;color:#e7ecf0}
+    .card{background:#1d232a;border-color:#333b44}
+    input{background:#14181c;color:#e7ecf0;border-color:#3c454f}
+    th,td{border-color:#333b44}
+    .sub,.note,label{color:#9aa6b1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>What does chasing client documents cost your firm?</h1>
+  <div class="sub">Every field is editable — replace the defaults with your firm's real numbers.
+  Defaults are labeled assumptions, not claims about your business.</div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>Monthly bookkeeping clients</label><input id="clients" type="number" value="100" min="0"></div>
+      <div><label>Minutes chasing per client / month <i>(assumption — replace)</i></label><input id="mins" type="number" value="5" min="0" step="0.5"></div>
+      <div><label>Loaded hourly staff cost, $ <i>(BLS median wage × 1.35)</i></label><input id="rate" type="number" value="32" min="0"></div>
+      <div><label>Rework hours / month from late or missing docs</label><input id="rework" type="number" value="2" min="0" step="0.5"></div>
+      <div><label>Document-collection software replaced, $/month</label><input id="software" type="number" value="0" min="0"></div>
+      <div><label>Implementation fee, $</label><input id="fee" type="number" value="2500" min="0"></div>
+      <div><label>Support plan, $/month (optional)</label><input id="support" type="number" value="200" min="0"></div>
+      <div><label>Audit credit applied, $</label><input id="credit" type="number" value="0" min="0"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table id="out">
+      <thead><tr><th>Scenario</th><th>Share of chase time automated</th><th>Hours saved / mo</th>
+      <th>Monthly value</th><th>Annual value</th><th>Break-even</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="note">
+      <b>Formula:</b> monthly value = (chase hours × automation share + rework hours × rework reduction) × loaded cost + replaced software.
+      Break-even = (fee − credit) ÷ (monthly value − support fee).
+      Rework reduction assumed at the same share as chase automation.<br>
+      <b>Not included on purpose:</b> faster month-end closes, fewer client complaints, staff capacity for billable
+      work, owner evenings. Real, but we don't put invented dollar figures on them.<br>
+      <b>Honesty note:</b> the system automates tracking and drafting; a person still reviews exceptions and clicks
+      send. It reduces — it does not eliminate — manual verification.
+    </div>
+  </div>
+</div>
+<script>
+const SCEN = [["Conservative",0.5],["Low",0.6],["Expected",0.7],["High",0.8]];
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + Math.round(n).toLocaleString();
+function calc(){
+  const clients=+$("clients").value||0, mins=+$("mins").value||0, rate=+$("rate").value||0,
+        rework=+$("rework").value||0, software=+$("software").value||0, fee=+$("fee").value||0,
+        support=+$("support").value||0, credit=+$("credit").value||0;
+  const chaseHours = clients*mins/60;
+  const rows = SCEN.map(([name,share])=>{
+    const saved = chaseHours*share;
+    const monthly = (saved + rework*share)*rate + software;
+    const net = monthly - support;
+    let be = "—";
+    if(net>0){ const m=(fee-credit)/net; be = m<=24 ? m.toFixed(1)+" mo" : ">24 mo"; }
+    return `<tr><td>${name}</td><td>${Math.round(share*100)}%</td><td>${saved.toFixed(1)}</td>
+      <td>${fmt(monthly)}</td><td class="pos">${fmt(monthly*12)}</td><td>${be}</td></tr>`;
+  });
+  document.querySelector("#out tbody").innerHTML = rows.join("");
+}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>

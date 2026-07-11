@@ -1,0 +1,31 @@
+client_id,client_name,contact_name,email,required_docs,active,due_date_override,notes
+C001,Anders Landscaping,Rolf,rolf@example.com,bank_statement|credit_card_statement,yes,,synthetic demo client
+C002,Bright Smile Dental,Dana,dana@example.com,bank_statement|payroll_report,yes,,synthetic demo client
+C003,Cedar Creek Yoga,Ivy,ivy@example.com,bank_statement,yes,,synthetic demo client
+C004,Dockside Seafood Grill,Marco,marco@example.com,bank_statement|sales_report|payroll_report,yes,,synthetic demo client
+C005,Evergreen Pet Care,Tess,tess@example.com,bank_statement|credit_card_statement,yes,,synthetic demo client
+C006,Fairway Auto Detailing,Gus,gus@example.com,bank_statement,yes,,synthetic demo client
+C007,Golden Gate Tutoring,Priya,priya@example.com,bank_statement|receipts,yes,,synthetic demo client
+C008,Hillside Coffee Roasters,Noah,noah@example.com,bank_statement|sales_report,yes,,synthetic demo client
+C009,Ironwood Fitness,Bea,bea@example.com,bank_statement|payroll_report,yes,,synthetic demo client
+C010,Juniper Floral Design,Kim,kim@example.com,bank_statement|credit_card_statement,yes,,synthetic demo client
+C011,Kite & Anchor Toys,Sam,sam@example.com,bank_statement|sales_report,yes,,synthetic demo client
+C012,Lakeshore Realty Group,Vera,vera@example.com,bank_statement|credit_card_statement|loan_statement,yes,,synthetic demo client
+C013,Maple & Main Bakery,Luis,luis@example.com,bank_statement|sales_report,yes,,synthetic demo client
+C014,Northstar HVAC,Earl,earl@example.com,bank_statement|payroll_report,yes,2026-07-01,synthetic demo client
+C015,Orchard Lane Daycare,Fay,fay@example.com,bank_statement|payroll_report,yes,2026-07-15,synthetic demo client
+C016,Pinnacle Legal Services,Ada,ada@example.com,bank_statement,yes,,synthetic demo client
+C017,Quarry Stone Masonry,Hank,hank@example.com,bank_statement,yes,,synthetic demo client
+C018,Café Müller GmbH,Anneliese,anneliese@example.com,bank_statement|credit_card_statement,yes,,synthetic demo client
+C019,O'Brien & Sons Plumbing,Pat,pat@example.com,bank_statement,yes,,synthetic demo client
+C020,Riverbend Catering,Jo,,bank_statement,yes,,synthetic demo client
+C021,Summit Ski Rentals,Max,max@example.com,bank_statement,no,,synthetic demo client
+C022,Trailhead Outfitters,Ren,ren@example.com,bank_statement,yes,,synthetic demo client
+C023,Umbrella Insurance Group,Sol,sol@example.com,bank_statement,yes,,synthetic demo client
+C024,Vista Point Photography,Lena,lena@example.com,bank_statement,yes,,synthetic demo client
+C025,Harbor Freight Logistics,Cy,cy@example.com,bank_statement,yes,,synthetic demo client
+C026,Blue Harbor Cafe,Mia,mia@example.com,bank_statement|sales_report,yes,,synthetic demo client
+C027,Willow & Sage Boutique,Zoe,zoe@example.com,bank_statement,yes,,synthetic demo client
+C028,Zenith Consulting,Ray,ray@example.com,bank_statement,yes,,synthetic demo client
+C029,Aspen Ridge Builders,Ned,ned@example.com,bank_statement,yes,,synthetic demo client
+C030,Beacon Hill Books,Una,una@example.com,bank_statement|badgers|sales_report,yes,,synthetic demo client
